@@ -1,31 +1,17 @@
 # Mein Kahan Hoon (میں کہاں ہوں)
-
-An Urdu location finder that shows nearby landmarks on a map and reads a short Urdu description aloud.
+Urdu location finder that shows nearby landmarks and reads them aloud.
 
 ## Features
+- Your location on a map, shareable on WhatsApp
+- Nearby landmarks from OpenStreetMap
+- Destination search with road distance, estimated driving time and route on a map (Nominatim, OSRM)
+- Gemini writes a short Urdu description; gTTS reads it aloud
 
-- Shows the user's location on a map
-- Creates a shareable WhatsApp location link
-- Finds nearby landmarks through OpenStreetMap
-- Uses Gemini to generate an Urdu description
-- Uses gTTS to read the description aloud
+## Run
+1. `pip install -r requirements.txt`
+2. Add `GEMINI_API_KEY = "your-key"` to `.streamlit/secrets.toml` (never commit it)
+3. `streamlit run app.py`
 
-## Run locally
-
-1. Install dependencies:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-2. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`, then add a Gemini API key.
-
-3. Start the app:
-
-   ```powershell
-   streamlit run app.py
-   ```
-
-## Privacy and limits
-
-The app sends the user's coordinates to OpenStreetMap's Overpass service to find nearby landmarks. No turn-by-turn directions are provided. Landmark availability depends on OpenStreetMap coverage.
+## Limits
+Driving time excludes live traffic; route safety is not assessed. No turn-by-turn directions. Landmarks depend on OpenStreetMap coverage.
+Your coordinates are sent to OpenStreetMap's Overpass service to find landmarks.
